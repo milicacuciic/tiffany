@@ -1,8 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naša priča | Tiffany Pizzeria Temerin</title>
+<meta name="description" content="Od jedne peći 1989. do nagrada u Rimu i Rumuniji: porodična priča picerije Tiffany iz Temerina.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naša priča | Tiffany Pizzeria Temerin">
+<meta property="og:description" content="Od jedne peći 1989. do nagrada u Rimu i Rumuniji: porodična priča picerije Tiffany iz Temerina.">
+<meta property="og:image" content="https://milicacuciic.github.io/tiffany/tiffany-unutra.jpg">
+<meta property="og:url" content="https://milicacuciic.github.io/tiffany/nasa-prica.html">
+<meta name="theme-color" content="#232B1E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -12,6 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <script src="./image-slot.js"></script>
   <style>
+    p, h1, h2, h3, li, blockquote { text-wrap: pretty; }
     body { margin: 0; scroll-behavior: smooth; }
     .site-nav .nav-burger { display: none !important; }
     @media (max-width: 800px) {
@@ -47,7 +57,8 @@
     <button class="nav-burger" aria-label="Meni" onClick="{{ toggleMenu }}" style="display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer;padding:0;"><span style="display:block;width:22px;height:1.5px;background:#F7F2E8;"></span><span style="display:block;width:22px;height:1.5px;background:#F7F2E8;"></span><span style="display:block;width:22px;height:1.5px;background:#F7F2E8;"></span></button>
     <div class="nav-links" onClick="{{ closeMenu }}" style="display:flex;align-items:center;gap:clamp(10px,2vw,32px);flex-wrap:nowrap;">
       <a href="./index.html" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Početna</a>
-      <a href="./index.html#nagrade" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Priznanja</a>
+      <a href="./meni.html" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Meni</a>
+      <a href="./index.html#visit-us" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Kontakt</a>
       <a href="./index.html#rezervacija" style="display:inline-block;border-radius:999px;font-family:'Work Sans',sans-serif;font-weight:500;letter-spacing:0.5px;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background 200ms ease,border-color 200ms ease,color 200ms ease;padding:10px 22px;font-size:13px;background:#A9C17A;border:1px solid #A9C17A;color:#232B1E;" style-hover="background:#97AF68;border-color:#97AF68;color:#232B1E;">Rezerviši sto</a>
     </div>
   </nav>

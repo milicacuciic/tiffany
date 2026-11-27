@@ -1,8 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiffany Pizzeria | Napolitanska picerija u Temerinu</title>
+<meta name="description" content="Napolitanska pica iz peći na drva u Temerinu. Nagrađivani pica majstori, porodična tradicija i rezervacija stola online. Narodnog fronta 92.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiffany Pizzeria | Napolitanska picerija u Temerinu">
+<meta property="og:description" content="Napolitanska pica iz peći na drva u Temerinu. Nagrađivani pica majstori, porodična tradicija i rezervacija stola online. Narodnog fronta 92.">
+<meta property="og:image" content="https://milicacuciic.github.io/tiffany/tiffany-unutra.jpg">
+<meta property="og:url" content="https://milicacuciic.github.io/tiffany/">
+<meta name="theme-color" content="#232B1E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -12,6 +21,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <script src="./image-slot.js"></script>
   <style>
+    p, h1, h2, h3, li, blockquote { text-wrap: pretty; }
+    @media (max-width: 700px) {
+      .review-stage [data-active="true"] p, .review-stage [data-active="true"] p + div { padding: 0 52px; box-sizing: border-box; }
+      .review-stage [data-active="false"] { visibility: hidden; }
+    }
     body { margin: 0; scroll-behavior: smooth; }
     @media (max-width: 800px) {
       .hero-pizza { width: 112vw !important; height: 112vw !important; min-width: 112vw !important; flex-shrink: 0 !important; transform: translateY(48%) !important; }
@@ -62,8 +76,8 @@
     <button class="nav-burger" aria-label="Meni" onClick="{{ toggleMenu }}" style="display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer;padding:0;"><span style="display:block;width:22px;height:1.5px;background:#F7F2E8;"></span><span style="display:block;width:22px;height:1.5px;background:#F7F2E8;"></span><span style="display:block;width:22px;height:1.5px;background:#F7F2E8;"></span></button>
     <div class="nav-links" onClick="{{ closeMenu }}" style="display:flex;align-items:center;gap:clamp(10px,2vw,32px);flex-wrap:nowrap;">
       <a href="./meni.html" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Meni</a>
-      <a href="#prica" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Naša priča</a>
-      <a href="#rezervacija" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Kontakt</a>
+      <a href="./nasa-prica.html" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Naša priča</a>
+      <a href="#visit-us" style="font-size:14px;letter-spacing:0.5px;color:#F7F2E8;white-space:nowrap;transition:color 200ms ease;" style-hover="color:#A9C17A;">Kontakt</a>
       <a href="#rezervacija" style="display:inline-block;border-radius:999px;font-family:'Work Sans',sans-serif;font-weight:500;letter-spacing:0.5px;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background 200ms ease,border-color 200ms ease,color 200ms ease;padding:10px 22px;font-size:13px;background:#A9C17A;border:1px solid #A9C17A;color:#232B1E;" style-hover="background:#97AF68;border-color:#97AF68;color:#232B1E;">Rezerviši sto</a>
     </div>
   </nav>
@@ -265,7 +279,7 @@
 
     <div class="review-stage" style="position:relative;width:100%;height:100%;overflow:hidden;padding:0 70px;box-sizing:border-box;">
       <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="5">
-        <div style="{{ r.slotStyle }}">
+        <div style="{{ r.slotStyle }}" data-active="{{ r.active }}">
           <p style="font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(22px,3vw,32px);line-height:1.4;max-width:640px;margin:0 auto 24px;text-wrap:pretty;">„{{ r.text }}“</p>
           <div style="font-size:14px;letter-spacing:0.3px;color:#CFC6B4;">{{ r.name }} · Google Reviews</div>
         </div>
@@ -306,7 +320,7 @@
         <div class="rez-sub" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;">
           <div>
             <label style="display:block;font-size:11.5px;letter-spacing:0.8px;text-transform:uppercase;color:#4A5240;margin-bottom:6px;">Datum</label>
-            <input class="rez-input" type="date" value="{{ form.date }}" onChange="{{ onDateChange }}">
+            <input class="rez-input" type="date" min="{{ todayIso }}" value="{{ form.date }}" onChange="{{ onDateChange }}">
           </div>
           <div>
             <label style="display:block;font-size:11.5px;letter-spacing:0.8px;text-transform:uppercase;color:#4A5240;margin-bottom:6px;">Broj gostiju</label>
@@ -340,6 +354,9 @@
 
         <button onClick="{{ onSubmit }}" style="display:inline-block;border-radius:999px;font-family:'Work Sans',sans-serif;font-weight:500;letter-spacing:0.5px;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background 200ms ease,border-color 200ms ease,color 200ms ease;padding:14px 32px;font-size:14px;background:#232B1E;border:1px solid #232B1E;color:#DDD3BF;margin-top:10px;align-self:flex-start;" style-hover="background:#34402C;border-color:#34402C;color:#DDD3BF;">Pošalji zahtev za rezervaciju</button>
 
+        <sc-if value="{{ hasFormError }}" hint-placeholder-val="{{ false }}">
+          <p role="alert" style="font-size:14px;color:#8A3B2E;margin:0;">{{ formError }}</p>
+        </sc-if>
         <p style="font-size:13.5px;color:#4A5240;margin:8px 0 0;">Ukoliko imate neka pitanja, pozovite nas direktno:&nbsp;&nbsp;<a href="tel:021842333" style="color: #232B1E;text-decoration:underline;">021/842-333</a></p>
       </div>
       </sc-if>
@@ -421,9 +438,21 @@ class Component extends DCLogic {
     counterProgress: 0, countersStarted: false,
     form: { name: '', phone: '', date: '', time: '', guests: 2, note: '' },
     submitted: false,
+    formError: '',
     timeDropdownOpen: false, timeHovered: null,
     reviewIndex: 0,
   };
+
+  todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  dayOfWeek(iso) {
+    if (!iso) return -1;
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).getDay();
+  }
 
   reviewDefs = [
     { name: 'Ana M.', text: 'Pizza je bila odlična, a atmosfera još bolja. Sigurno se vraćamo.' },
@@ -583,9 +612,10 @@ class Component extends DCLogic {
     }));
 
     const slots = [];
-    for (let h = 12; h < 23; h++) {
+    const startHour = this.dayOfWeek(this.state.form.date) === 0 ? 16 : 15;
+    for (let h = startHour; h <= 22; h++) {
       slots.push(`${String(h).padStart(2, '0')}:00`);
-      slots.push(`${String(h).padStart(2, '0')}:30`);
+      if (h < 22) slots.push(`${String(h).padStart(2, '0')}:30`);
     }
     const timeSlots = slots.map((label) => {
       const selected = this.state.form.time === label;
@@ -616,7 +646,19 @@ class Component extends DCLogic {
       notSubmitted: !this.state.submitted,
       onNameChange: (e) => this.setState((s) => ({ form: { ...s.form, name: e.target.value } })),
       onPhoneChange: (e) => { const v = e.target.value.replace(/[^0-9+\s/-]/g, ''); this.setState((s) => ({ form: { ...s.form, phone: v } })); },
-      onDateChange: (e) => this.setState((s) => ({ form: { ...s.form, date: e.target.value } })),
+      todayIso: this.todayIso(),
+      onDateChange: (e) => {
+        const date = e.target.value;
+        const dow = this.dayOfWeek(date);
+        let error = '';
+        if (dow === 1) error = 'Ponedeljkom ne radimo. Izaberite drugi dan.';
+        else if (date && date < this.todayIso()) error = 'Izaberite današnji ili neki kasniji datum.';
+        this.setState((s) => {
+          const t = s.form.time;
+          const keepTime = t && !(dow === 0 && t < '16:00');
+          return { form: { ...s.form, date, time: keepTime ? t : '' }, formError: error };
+        });
+      },
       onNoteChange: (e) => this.setState((s) => ({ form: { ...s.form, note: e.target.value } })),
       timeDropdownOpen: this.state.timeDropdownOpen,
       timeDisplay: this.state.form.time || 'Izaberite termin',
@@ -626,7 +668,21 @@ class Component extends DCLogic {
       onToggleTimeDropdown: () => this.setState((s) => ({ timeDropdownOpen: !s.timeDropdownOpen })),
       onGuestsInc: () => this.setState((s) => ({ form: { ...s.form, guests: Math.min(12, s.form.guests + 1) } })),
       onGuestsDec: () => this.setState((s) => ({ form: { ...s.form, guests: Math.max(1, s.form.guests - 1) } })),
-      onSubmit: () => this.setState({ submitted: true }),
+      formError: this.state.formError,
+      hasFormError: !!this.state.formError,
+      onSubmit: () => {
+        const f = this.state.form;
+        const digits = (f.phone || '').replace(/\D/g, '');
+        let error = '';
+        if (!f.name.trim()) error = 'Unesite ime i prezime.';
+        else if (digits.length < 6) error = 'Unesite ispravan broj telefona.';
+        else if (!f.date) error = 'Izaberite datum.';
+        else if (this.dayOfWeek(f.date) === 1) error = 'Ponedeljkom ne radimo. Izaberite drugi dan.';
+        else if (f.date < this.todayIso()) error = 'Izaberite današnji ili neki kasniji datum.';
+        else if (!f.time) error = 'Izaberite vreme.';
+        if (error) { this.setState({ formError: error }); return; }
+        this.setState({ submitted: true, formError: '' });
+      },
       prev: () => this.go(-1),
       next: () => this.go(1),
       reviews: this.reviewDefs.map((r, i) => {
@@ -640,7 +696,7 @@ class Component extends DCLogic {
         else if (delta === -1) style = 'position:absolute;left:0%;top:50%;width:38%;transform:translate(-100%,-50%) scale(0.8);opacity:0.22;z-index:1;transition:all 600ms cubic-bezier(.22,1,.36,1);text-align:center;pointer-events:none;';
         else if (delta === 1) style = 'position:absolute;right:0%;top:50%;width:38%;transform:translate(100%,-50%) scale(0.8);opacity:0.22;z-index:1;transition:all 600ms cubic-bezier(.22,1,.36,1);text-align:center;pointer-events:none;';
         else style = 'position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%) scale(0.7);opacity:0;z-index:0;transition:all 600ms cubic-bezier(.22,1,.36,1);text-align:center;pointer-events:none;';
-        return { name: r.name, text: r.text, slotStyle: style };
+        return { name: r.name, text: r.text, slotStyle: style, active: delta === 0 ? 'true' : 'false' };
       }),
       reviewCounter: String(this.state.reviewIndex + 1).padStart(2, '0') + ' / ' + String(this.reviewDefs.length).padStart(2, '0'),
       reviewPrev: () => this.reviewGo(-1),

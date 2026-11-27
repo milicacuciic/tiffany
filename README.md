@@ -7,6 +7,8 @@ Statički sajt, spreman za GitHub Pages.
 - meni.html: Meni
 - *.webp, *.jpg: slike (u korenu, pored stranica)
 - support.js, image-slot.js: skripte koje stranice koriste
+- react.production.min.js, react-dom.production.min.js: React, lokalno (ne zavisi od unpkg.com)
+- favicon.svg: ikonica u tabu
 - .image-slots.state.json: kadriranje fotografija (ne brisati)
 - .nojekyll: potreban da GitHub Pages ne sakrije fajl iznad (ne brisati)
 
